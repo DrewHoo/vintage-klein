@@ -1,5 +1,5 @@
 {
- "updated": "2026-11-27",
+ "updated": "2026-12-01",
  "target": {
   "scope": "Vintage (pre-~2005, ideally 80s/90s) tees and crewnecks from tool/trade brands: Milwaukee Electric Tools, Klein Tools, DeWalt, Husqvarna, Kubota, Craftsman, Bosch, Makita, Hitachi, Hilti, Ryobi, Metabo, Husky, Matco, CAT, Stihl, Husqvarna, Black & Decker, Porter-Cable, Ingersoll-Rand, John Deere. OUT OF SCOPE (Drew, 2026-10-06): Snap-on, Mac Tools, and racing shirts of any brand (NASCAR/NHRA/motocross, driver or race-team graphics, incl. DeWalt Sadler/Kenseth) = PASS-SCOPE. Husqvarna (chainsaw/forestry/lawn, not motocross or sewing) and Kubota (tractor/equipment dealer promos; deep supply in Japan as クボタ) are every-run brands (Drew, 2026-10-06).",
   "size": "Men's L or XL only. 90s cuts run a size big — judge by pit-to-pit 22-24 in when stated; ask for measurements when not.",
@@ -35,7 +35,7 @@
   "blocked": [
    "ebay sold/completed comps (CAPTCHA + sign-in wall)"
   ],
-  "notes": "eBay/Etsy/Grailed/Depop/Mercari 403 plain WebFetch — use browser pane; Mercari and Facebook need real Chrome. Depop prices include buyer fees. Grailed is a markup market: find the piece there, buy it on eBay/Mercari. Gem (gem.app) aggregates everything incl. indie shops. Facebook Marketplace not yet swept for this hunt. 2026-10-04: eBay search pages sometimes return 'Error Page' on navigate; in-page fetch('/sch/...') and fetch('/itm/...') from an ebay.com tab work and parse fine. Etsy/Depop/Poshmark also work via same-origin fetch after loading the homepage. 2026-10-05 Makita probe: US eBay 'makita' clothing is mostly POD spam ('Made in USA/AUS S-2XL') + 2000s Team Makita Suzuki MX. Japanese supply lives on jp.mercari.com and auctions.yahoo.co.jp (both render in the in-app browser; search 'makita 企業', 'マキタ 古着', 'マキタ Tシャツ'). Japanese tags run a size small — judge only by 身幅 (body width) in cm: 56-61cm = 22-24in. Buying needs a proxy (Buyee/ZenMarket), roughly +$25-40 landed. 2026-10-08: Mercari US works via the claude-in-chrome extension (navigate + JSON-LD on item pages; strip query strings or the output guard blocks). Gem throws a Human Verification CAPTCHA after ~3 searches. Depop sellers sometimes tag tool tees 'Supreme' for exposure, so Gem/Google catch what brand searches miss. Mercari JP fuzzy-matches クボタ to バックボタン; use 'kubota クボタ' in メンズ. 2026-10-09: the in-app browser tab can hang on a long awaited fetch; fire fetches into window vars and read them back in a second call. eBay item specifics parse best from body text after 'Item specifics'; the description iframe is cross-origin. 2026-10-23: claude-in-chrome did not respond (tabs_context timeout), so Mercari US was not swept or rechecked. Depop webapi fetch is CORS-blocked from depop.com; same-origin fetch of /search/?q= HTML returns 24 product links per query, and product pages carry JSON-LD offers with InStock/SoldOut. eBay item pages always contain a hidden \"We looked everywhere\" template, so test liveness by the Buy It Now/price text, not that string. 2026-10-27: claude-in-chrome not connected again, Mercari US unswept. Depop liveness: the regex for sold is unreliable; test schema.org/InStock vs SoldOut in the product HTML. Grailed renders via hidden same-origin iframes per query. Gem skipped this run. 2026-11-06: claude-in-chrome not connected, Mercari US unswept. Etsy can 403 on the homepage; navigating straight to /search/vintage worked and same-origin fetch ran from there. Yahoo! Auctions search results live in __NEXT_DATA__ (walk it for auctionId/title/price), not in anchors. eBay liveness: check .x-bin-action or the status message 'This listing sold'; a plain 'Buy It Now' string match misses sold items. Depop size sits in the embedded sizes array or main innerText, not JSON-LD. 2026-11-13: claude-in-chrome not connected, Mercari US unswept. No Gmail MCP in the scheduled session, so HOT alerts went out as a push notification. Depop JSON-LD script carries extra attributes; select script[type=\"application/ld+json\"] via DOMParser rather than a regex. 2026-11-17: claude-in-chrome not connected, Mercari US unswept. Poshmark removed listings return 404 on /listing/x-<id>; use that as the gone test. Etsy homepage path 403/404 but same-origin fetch of /search/vintage still returns cards ([data-listing-id] with h3 titles). 2026-11-20: eBay returned 403 'Error Page' for every search and item request: in-browser navigation, same-origin fetch and curl all failed, so it looks IP-level. eBay was not swept and its cards were not re-verified. claude-in-chrome had no connected browser, so Mercari US was unswept. Gem's search renders blank without sign-in. Grailed search via same-origin offscreen iframes, 9s each, run in parallel. Mercari JP search via the same iframe approach. Poshmark search tiles: the title is the a.tile__covershot href slug. Gmail MCP send_message was available and HOT alerts went by email. 2026-11-24: eBay back (same-origin fetch worked for search and items; specifics were lazy-loaded and not in the fetched HTML, so photos were judged directly). claude-in-chrome connected and Mercari US swept via navigate + JSON-LD. Depop JSON-LD price is item + shipping + buyer fee, so card prices move when shipping changes. Yahoo! JP unsold store listings relist under the same id with a new end time."
+  "notes": "eBay/Etsy/Grailed/Depop/Mercari 403 plain WebFetch — use browser pane; Mercari and Facebook need real Chrome. Depop prices include buyer fees. Grailed is a markup market: find the piece there, buy it on eBay/Mercari. Gem (gem.app) aggregates everything incl. indie shops. Facebook Marketplace not yet swept for this hunt. 2026-10-04: eBay search pages sometimes return 'Error Page' on navigate; in-page fetch('/sch/...') and fetch('/itm/...') from an ebay.com tab work and parse fine. Etsy/Depop/Poshmark also work via same-origin fetch after loading the homepage. 2026-10-05 Makita probe: US eBay 'makita' clothing is mostly POD spam ('Made in USA/AUS S-2XL') + 2000s Team Makita Suzuki MX. Japanese supply lives on jp.mercari.com and auctions.yahoo.co.jp (both render in the in-app browser; search 'makita 企業', 'マキタ 古着', 'マキタ Tシャツ'). Japanese tags run a size small — judge only by 身幅 (body width) in cm: 56-61cm = 22-24in. Buying needs a proxy (Buyee/ZenMarket), roughly +$25-40 landed. 2026-10-08: Mercari US works via the claude-in-chrome extension (navigate + JSON-LD on item pages; strip query strings or the output guard blocks). Gem throws a Human Verification CAPTCHA after ~3 searches. Depop sellers sometimes tag tool tees 'Supreme' for exposure, so Gem/Google catch what brand searches miss. Mercari JP fuzzy-matches クボタ to バックボタン; use 'kubota クボタ' in メンズ. 2026-10-09: the in-app browser tab can hang on a long awaited fetch; fire fetches into window vars and read them back in a second call. eBay item specifics parse best from body text after 'Item specifics'; the description iframe is cross-origin. 2026-10-23: claude-in-chrome did not respond (tabs_context timeout), so Mercari US was not swept or rechecked. Depop webapi fetch is CORS-blocked from depop.com; same-origin fetch of /search/?q= HTML returns 24 product links per query, and product pages carry JSON-LD offers with InStock/SoldOut. eBay item pages always contain a hidden \"We looked everywhere\" template, so test liveness by the Buy It Now/price text, not that string. 2026-10-27: claude-in-chrome not connected again, Mercari US unswept. Depop liveness: the regex for sold is unreliable; test schema.org/InStock vs SoldOut in the product HTML. Grailed renders via hidden same-origin iframes per query. Gem skipped this run. 2026-11-06: claude-in-chrome not connected, Mercari US unswept. Etsy can 403 on the homepage; navigating straight to /search/vintage worked and same-origin fetch ran from there. Yahoo! Auctions search results live in __NEXT_DATA__ (walk it for auctionId/title/price), not in anchors. eBay liveness: check .x-bin-action or the status message 'This listing sold'; a plain 'Buy It Now' string match misses sold items. Depop size sits in the embedded sizes array or main innerText, not JSON-LD. 2026-11-13: claude-in-chrome not connected, Mercari US unswept. No Gmail MCP in the scheduled session, so HOT alerts went out as a push notification. Depop JSON-LD script carries extra attributes; select script[type=\"application/ld+json\"] via DOMParser rather than a regex. 2026-11-17: claude-in-chrome not connected, Mercari US unswept. Poshmark removed listings return 404 on /listing/x-<id>; use that as the gone test. Etsy homepage path 403/404 but same-origin fetch of /search/vintage still returns cards ([data-listing-id] with h3 titles). 2026-11-20: eBay returned 403 'Error Page' for every search and item request: in-browser navigation, same-origin fetch and curl all failed, so it looks IP-level. eBay was not swept and its cards were not re-verified. claude-in-chrome had no connected browser, so Mercari US was unswept. Gem's search renders blank without sign-in. Grailed search via same-origin offscreen iframes, 9s each, run in parallel. Mercari JP search via the same iframe approach. Poshmark search tiles: the title is the a.tile__covershot href slug. Gmail MCP send_message was available and HOT alerts went by email. 2026-11-24: eBay back (same-origin fetch worked for search and items; specifics were lazy-loaded and not in the fetched HTML, so photos were judged directly). claude-in-chrome connected and Mercari US swept via navigate + JSON-LD. Depop JSON-LD price is item + shipping + buyer fee, so card prices move when shipping changes. Yahoo! JP unsold store listings relist under the same id with a new end time. 2026-12-01: eBay homepage 403 but same-origin fetch worked. Etsy search returned 403 for every same-origin fetch, so Etsy was unswept and its card unverified. claude-in-chrome not connected, Mercari US unswept (its 2 cards unverified). Mercari JP iframes only render items when placed on-screen (opacity 0.01, z-index -1), not offscreen. No Gmail MCP; HOT alerts went by push notification. Gem skipped."
  },
  "seen": [
   {
@@ -510,7 +510,7 @@
    "id": "depop:pinkmanposh-vintage-90s-black-single-stitch-01ab",
    "date": "2026-10-04",
    "verdict": "HOT",
-   "why": "DeWalt Challenge 'Take It!' black, XL, FOTL single stitch, $13.71 incl fees"
+   "why": "DeWalt Challenge 'Take It!' black, XL, FOTL single stitch, $13.71 incl fees | 2026-12-01: price up to $27.74"
   },
   {
    "id": "ebay:189019773845",
@@ -2280,7 +2280,7 @@
    "id": "ebay:316601165938",
    "date": "2026-10-08",
    "verdict": "HOT",
-   "why": "90s DeWalt 'High Performance Industrial Tools' yellow tee, XL, Lee Total Cotton USA, 'Guaranteed Tough' back, good, $19.99 — same graphic as the Depop $28.94 card, cheaper"
+   "why": "90s DeWalt 'High Performance Industrial Tools' yellow tee, XL, Lee Total Cotton USA, 'Guaranteed Tough' back, good, $19.99 — same graphic as the Depop $28.94 card, cheaper | 2026-12-01: SOLD Nov 29"
   },
   {
    "id": "ebay:117287381943",
@@ -3768,7 +3768,7 @@
    "id": "yahoojp:1241038564",
    "date": "2026-10-20",
    "verdict": "WATCH",
-   "why": "1999 Milwaukee Electric Tool 75 Years Hanes Beefy-T XL, 60.5cm, grade C (chest stain); same shirt as the delisted Mercari card, now JPY7,590 store price, ends Oct 26"
+   "why": "1999 Milwaukee Electric Tool 75 Years Hanes Beefy-T XL, 60.5cm, grade C (chest stain); same shirt as the delisted Mercari card, now JPY7,590 store price, ends Oct 26 | 2026-12-01: relisted at ¥7,590 ending Dec 7 19:34 JST"
   },
   {
    "id": "mercarijp:2JSVZ3zJzNE872YSjVnqJK",
@@ -4758,7 +4758,7 @@
    "id": "ebay:960140223691",
    "date": "2026-11-03",
    "verdict": "HOT",
-   "why": "Craftsman 'Keep Your Hands Off My Craftsman Tools' Hanes Beefy-T USA, XL ~23.5in, graded excellent, title says single stitch, $29.99"
+   "why": "Craftsman 'Keep Your Hands Off My Craftsman Tools' Hanes Beefy-T USA, XL ~23.5in, graded excellent, title says single stitch, $29.99 | 2026-12-01: ended by seller, relisted as ebay:960260421596"
   },
   {
    "id": "poshmark:6ae70c893dfc00671990a48f",
@@ -4770,7 +4770,7 @@
    "id": "ebay:840075425457",
    "date": "2026-11-03",
    "verdict": "WATCH",
-   "why": "Relist of ebay:189019773845 DeWalt Challenge Hanes single stitch XL $24.88 OBO (old listing ended Oct 30); noted on the Depop Challenge card"
+   "why": "Relist of ebay:189019773845 DeWalt Challenge Hanes single stitch XL $24.88 OBO (old listing ended Oct 30); noted on the Depop Challenge card | 2026-12-01: ended Nov 30, relisted as ebay:840179414367"
   },
   {
    "id": "grailed:110810263",
@@ -4920,7 +4920,7 @@
    "id": "depop:ado1ethrifts-90s-makita-hammers-black-t-shirt-bed9",
    "date": "2026-11-06",
    "verdict": "HOT",
-   "why": "90s Makita 'Hammers / Rock Solid' promo tee, black, Hanes, XL, no pit stated, fair, $23.69 incl fees; same graphic on Oneita Jamaica (yahoojp:p1147552876) dates it late 90s | 2026-11-27: $21.59"
+   "why": "90s Makita 'Hammers / Rock Solid' promo tee, black, Hanes, XL, no pit stated, fair, $23.69 incl fees; same graphic on Oneita Jamaica (yahoojp:p1147552876) dates it late 90s | 2026-11-27: $21.59 | 2026-12-01: SOLD"
   },
   {
    "id": "depop:lukersonvtg-vintage-90s-makita-hammers-promo-081f",
@@ -5844,7 +5844,7 @@
    "id": "yahoojp:f1231956184",
    "date": "2026-11-20",
    "verdict": "HOT",
-   "why": "90s Hitachi Power Tools 'Mean Green Building Machine' black tee, Hanes Heavyweight 50/50 single stitch, XL 55.5cm body width, start ¥6,900 with 0 bids, ends 2026-11-21 06:30 JST, grade C, needs proxy"
+   "why": "90s Hitachi Power Tools 'Mean Green Building Machine' black tee, Hanes Heavyweight 50/50 single stitch, XL 55.5cm body width, start ¥6,900 with 0 bids, ends 2026-11-21 06:30 JST, grade C, needs proxy | 2026-12-01: no bids, relisted at ¥7,590 ending Dec 5 06:30 JST"
   },
   {
    "id": "depop:justicer8-jerzees-vintage-husqvarna-tee-xl-4e80",
@@ -6553,6 +6553,264 @@
    "date": "2026-11-27",
    "verdict": "PASS",
    "why": "plain DeWalt logo tee on Gildan Heavy Cotton, modern"
+  },
+  {
+   "id": "depop:axex9long-vintage-single-stitch-yellow-dewalt-cb38",
+   "date": "2026-12-01",
+   "verdict": "HOT",
+   "why": "90s DeWalt \"High Performance Industrial Tools\" yellow tee, Guaranteed Tough back, single-stitch sleeves, size unlisted but ~22in pit on seller tape, $13.19"
+  },
+  {
+   "id": "depop:polenzthqifting-vintage-90s-grey-embroidered-stihl-df47",
+   "date": "2026-12-01",
+   "verdict": "HOT",
+   "why": "90s Stihl embroidered chainsaw crew, K-Products Heavy Weight USA tag, XL, no holes/stains, $32.94"
+  },
+  {
+   "id": "poshmark:6b0ee410e6776c4bac2c7dc2",
+   "date": "2026-12-01",
+   "verdict": "WATCH",
+   "why": "late-80s Stanley Professional \"Designated Driver\" screwdriver tee, Screen Stars Best 50/50 USA, L, single stitch, $35 (over $30 band), no pit given"
+  },
+  {
+   "id": "depop:zachie3eedsbread-champion-milwaukee-electric-tool-red-d158",
+   "date": "2026-12-01",
+   "verdict": "PASS",
+   "why": "Milwaukee Electric Tool \"Red Zone XXL\" Champion crew, Made in Mexico 2000s tag, L, $29.27, no dating evidence"
+  },
+  {
+   "id": "depop:jo6esvntge-red-milwaukee-tool-graphic-t-shirt-ad96",
+   "date": "2026-12-01",
+   "verdict": "PASS",
+   "why": "modern Milwaukee M18 Forge tee"
+  },
+  {
+   "id": "depop:c4cowccc-stihl-chainsaw-classic-logo-t-dc5e",
+   "date": "2026-12-01",
+   "verdict": "PASS",
+   "why": "modern Stihl Established 1926 tee"
+  },
+  {
+   "id": "depop:pigolbm-vintage-90s-stihl-built-in-de24",
+   "date": "2026-12-01",
+   "verdict": "PASS-TASTE",
+   "why": "90s Stihl Built in America eagle + flag tee"
+  },
+  {
+   "id": "depop:alejh_44h-milwaukee-tools-graphic-t-shirt-mens-d464",
+   "date": "2026-12-01",
+   "verdict": "PASS",
+   "why": "modern Milwaukee lightning logo tee"
+  },
+  {
+   "id": "depop:miraf_9x-gray-dewalt-t-shirt-with-black-34f9",
+   "date": "2026-12-01",
+   "verdict": "PASS",
+   "why": "modern DeWalt 1924 Guaranteed Tough tee"
+  },
+  {
+   "id": "depop:ge8rg_715-milwaukee-gray-t-shirt-with-circular-6491",
+   "date": "2026-12-01",
+   "verdict": "PASS",
+   "why": "Milwaukee 100 Years tee, M, modern"
+  },
+  {
+   "id": "depop:carejaneang5ll-vintage-y2k-stihl-chainsaw-graphic-7ceb",
+   "date": "2026-12-01",
+   "verdict": "PASS",
+   "why": "Stihl long-sleeve, M"
+  },
+  {
+   "id": "depop:lastshotclo-vintage-80s-hand-painted-stihl-00b3",
+   "date": "2026-12-01",
+   "verdict": "PASS",
+   "why": "80s hand-painted Stihl Tultex sweatshirt, M fits small 20in"
+  },
+  {
+   "id": "depop:hippityhistory-vintage-green-and-white-stihl",
+   "date": "2026-12-01",
+   "verdict": "PASS",
+   "why": "Stihl windbreaker, jacket"
+  },
+  {
+   "id": "depop:wyatth48i5-milwaukee-tools-black-cotton-long-da85",
+   "date": "2026-12-01",
+   "verdict": "PASS",
+   "why": "modern Milwaukee long sleeve"
+  },
+  {
+   "id": "depop:tamtamandthefay-klein-tools-mens-l-hi-9c43",
+   "date": "2026-12-01",
+   "verdict": "PASS",
+   "why": "modern Klein hi-vis jacket"
+  },
+  {
+   "id": "depop:heemclodh-vintage-1980s-stihl-chainsaw-orange-5736",
+   "date": "2026-12-01",
+   "verdict": "PASS",
+   "why": "hat"
+  },
+  {
+   "id": "depop:thefreeagentr09-deadstock-vintage-80s-stihl-chain-6862",
+   "date": "2026-12-01",
+   "verdict": "PASS",
+   "why": "hat"
+  },
+  {
+   "id": "ebay:960260421596",
+   "date": "2026-12-01",
+   "verdict": "WATCH",
+   "why": "relist of ebay:960140223691 (Craftsman Keep Your Hands Off Beefy-T XL ~23.5in, $29.99); card link moved"
+  },
+  {
+   "id": "ebay:840179414367",
+   "date": "2026-12-01",
+   "verdict": "WATCH",
+   "why": "relist of ebay:840075425457 (DeWalt Challenge Hanes XL ~24in, $24.88); also cross-listed grailed:113982463"
+  },
+  {
+   "id": "grailed:113982463",
+   "date": "2026-12-01",
+   "verdict": "WATCH",
+   "why": "cross-list of ebay:840179414367 DeWalt Challenge tee"
+  },
+  {
+   "id": "ebay:237212747235",
+   "date": "2026-12-01",
+   "verdict": "PASS",
+   "why": "Bosch \"Invented for life\" FOTL Lofteez chest logo, 2000s slogan, $50"
+  },
+  {
+   "id": "ebay:227637236829",
+   "date": "2026-12-01",
+   "verdict": "PASS",
+   "why": "plain DeWalt High Performance Tools chest-logo tee, white, seller says 2000s, undatable"
+  },
+  {
+   "id": "ebay:206730862493",
+   "date": "2026-12-01",
+   "verdict": "PASS",
+   "why": "modern yellow DeWalt Guaranteed Tough tee"
+  },
+  {
+   "id": "ebay:287766442471",
+   "date": "2026-12-01",
+   "verdict": "PASS",
+   "why": "Hilti GX 120 pocket promo on Gildan, 2000s+ undatable"
+  },
+  {
+   "id": "ebay:168892382622",
+   "date": "2026-12-01",
+   "verdict": "PASS",
+   "why": "Kubota green tee NWT, modern"
+  },
+  {
+   "id": "ebay:840177872178",
+   "date": "2026-12-01",
+   "verdict": "PASS",
+   "why": "Klein Tools 130th anniversary 1987 trucker hat $12.95 (hat; notable)"
+  },
+  {
+   "id": "ebay:407394589290",
+   "date": "2026-12-01",
+   "verdict": "PASS",
+   "why": "70s/80s Stihl single-stitch ringer, M"
+  },
+  {
+   "id": "ebay:920203191260",
+   "date": "2026-12-01",
+   "verdict": "PASS",
+   "why": "90s Hilti WEK USA sweatshirt, XXL"
+  },
+  {
+   "id": "ebay:156589128133",
+   "date": "2026-12-01",
+   "verdict": "PASS",
+   "why": "Milwaukee M18 Gildan POD tee"
+  },
+  {
+   "id": "grailed:113717189",
+   "date": "2026-12-01",
+   "verdict": "PASS-SCOPE",
+   "why": "Craftsman NASCAR tee"
+  },
+  {
+   "id": "poshmark:6b0c49b7f61f810bb2df8cd4",
+   "date": "2026-12-01",
+   "verdict": "PASS",
+   "why": "Milwaukee Tool Smooth From The Start Bayside USA tee, undated late band"
+  },
+  {
+   "id": "poshmark:6b0e2a0f046d1f7047b24bd9",
+   "date": "2026-12-01",
+   "verdict": "PASS",
+   "why": "modern Milwaukee Gildan tee"
+  },
+  {
+   "id": "poshmark:6b0e2f0c6841479dc703dedc",
+   "date": "2026-12-01",
+   "verdict": "PASS",
+   "why": "modern Milwaukee Heavy Cotton tee"
+  },
+  {
+   "id": "poshmark:6b0e2f65d3de652cbf815f22",
+   "date": "2026-12-01",
+   "verdict": "PASS",
+   "why": "modern Milwaukee double-sided logo tee"
+  },
+  {
+   "id": "poshmark:6b046892c107362cf4f7ace2",
+   "date": "2026-12-01",
+   "verdict": "PASS",
+   "why": "modern Milwaukee advertising tee"
+  },
+  {
+   "id": "poshmark:6b0e82b71b7e5024d2322b9c",
+   "date": "2026-12-01",
+   "verdict": "PASS-SCOPE",
+   "why": "Snap-on Leader of the Pack wolf tee"
+  },
+  {
+   "id": "mercarijp:m66530844679",
+   "date": "2026-12-01",
+   "verdict": "PASS",
+   "why": "modern Husqvarna camo tee"
+  },
+  {
+   "id": "mercarijp:m60339464375",
+   "date": "2026-12-01",
+   "verdict": "PASS",
+   "why": "modern Husqvarna oversize logo tee"
+  },
+  {
+   "id": "yahoojp:1145017887",
+   "date": "2026-12-01",
+   "verdict": "PASS",
+   "why": "90s John Deere Beefy-T pocket tee, 48cm body, too small"
+  },
+  {
+   "id": "yahoojp:j1226365250",
+   "date": "2026-12-01",
+   "verdict": "PASS",
+   "why": "1993 CAT single-stitch tee, 54cm body (~21in), too small"
+  },
+  {
+   "id": "yahoojp:j1195348924",
+   "date": "2026-12-01",
+   "verdict": "PASS",
+   "why": "90s CAT logo tee USA L, no measurements, plain logo, ~¥4,900 + proxy"
+  },
+  {
+   "id": "yahoojp:w1238364159",
+   "date": "2026-12-01",
+   "verdict": "PASS",
+   "why": "90s CAT single-stitch white tee L, no measurements, plain logo, ¥5,980 + proxy"
+  },
+  {
+   "id": "yahoojp:1232233862",
+   "date": "2026-12-01",
+   "verdict": "PASS",
+   "why": "Eddie Bauer Kubota fishing shirt, 2XL"
   }
  ]
 }
