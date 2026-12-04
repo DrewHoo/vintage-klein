@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-01",
+ "updated": "2026-12-04",
  "target": {
   "scope": "Vintage (pre-~2005, ideally 80s/90s) tees and crewnecks from tool/trade brands: Milwaukee Electric Tools, Klein Tools, DeWalt, Husqvarna, Kubota, Craftsman, Bosch, Makita, Hitachi, Hilti, Ryobi, Metabo, Husky, Matco, CAT, Stihl, Husqvarna, Black & Decker, Porter-Cable, Ingersoll-Rand, John Deere. OUT OF SCOPE (Drew, 2026-10-06): Snap-on, Mac Tools, and racing shirts of any brand (NASCAR/NHRA/motocross, driver or race-team graphics, incl. DeWalt Sadler/Kenseth) = PASS-SCOPE. Husqvarna (chainsaw/forestry/lawn, not motocross or sewing) and Kubota (tractor/equipment dealer promos; deep supply in Japan as クボタ) are every-run brands (Drew, 2026-10-06).",
   "size": "Men's L or XL only. 90s cuts run a size big — judge by pit-to-pit 22-24 in when stated; ask for measurements when not.",
@@ -35,7 +35,7 @@
   "blocked": [
    "ebay sold/completed comps (CAPTCHA + sign-in wall)"
   ],
-  "notes": "eBay/Etsy/Grailed/Depop/Mercari 403 plain WebFetch — use browser pane; Mercari and Facebook need real Chrome. Depop prices include buyer fees. Grailed is a markup market: find the piece there, buy it on eBay/Mercari. Gem (gem.app) aggregates everything incl. indie shops. Facebook Marketplace not yet swept for this hunt. 2026-10-04: eBay search pages sometimes return 'Error Page' on navigate; in-page fetch('/sch/...') and fetch('/itm/...') from an ebay.com tab work and parse fine. Etsy/Depop/Poshmark also work via same-origin fetch after loading the homepage. 2026-10-05 Makita probe: US eBay 'makita' clothing is mostly POD spam ('Made in USA/AUS S-2XL') + 2000s Team Makita Suzuki MX. Japanese supply lives on jp.mercari.com and auctions.yahoo.co.jp (both render in the in-app browser; search 'makita 企業', 'マキタ 古着', 'マキタ Tシャツ'). Japanese tags run a size small — judge only by 身幅 (body width) in cm: 56-61cm = 22-24in. Buying needs a proxy (Buyee/ZenMarket), roughly +$25-40 landed. 2026-10-08: Mercari US works via the claude-in-chrome extension (navigate + JSON-LD on item pages; strip query strings or the output guard blocks). Gem throws a Human Verification CAPTCHA after ~3 searches. Depop sellers sometimes tag tool tees 'Supreme' for exposure, so Gem/Google catch what brand searches miss. Mercari JP fuzzy-matches クボタ to バックボタン; use 'kubota クボタ' in メンズ. 2026-10-09: the in-app browser tab can hang on a long awaited fetch; fire fetches into window vars and read them back in a second call. eBay item specifics parse best from body text after 'Item specifics'; the description iframe is cross-origin. 2026-10-23: claude-in-chrome did not respond (tabs_context timeout), so Mercari US was not swept or rechecked. Depop webapi fetch is CORS-blocked from depop.com; same-origin fetch of /search/?q= HTML returns 24 product links per query, and product pages carry JSON-LD offers with InStock/SoldOut. eBay item pages always contain a hidden \"We looked everywhere\" template, so test liveness by the Buy It Now/price text, not that string. 2026-10-27: claude-in-chrome not connected again, Mercari US unswept. Depop liveness: the regex for sold is unreliable; test schema.org/InStock vs SoldOut in the product HTML. Grailed renders via hidden same-origin iframes per query. Gem skipped this run. 2026-11-06: claude-in-chrome not connected, Mercari US unswept. Etsy can 403 on the homepage; navigating straight to /search/vintage worked and same-origin fetch ran from there. Yahoo! Auctions search results live in __NEXT_DATA__ (walk it for auctionId/title/price), not in anchors. eBay liveness: check .x-bin-action or the status message 'This listing sold'; a plain 'Buy It Now' string match misses sold items. Depop size sits in the embedded sizes array or main innerText, not JSON-LD. 2026-11-13: claude-in-chrome not connected, Mercari US unswept. No Gmail MCP in the scheduled session, so HOT alerts went out as a push notification. Depop JSON-LD script carries extra attributes; select script[type=\"application/ld+json\"] via DOMParser rather than a regex. 2026-11-17: claude-in-chrome not connected, Mercari US unswept. Poshmark removed listings return 404 on /listing/x-<id>; use that as the gone test. Etsy homepage path 403/404 but same-origin fetch of /search/vintage still returns cards ([data-listing-id] with h3 titles). 2026-11-20: eBay returned 403 'Error Page' for every search and item request: in-browser navigation, same-origin fetch and curl all failed, so it looks IP-level. eBay was not swept and its cards were not re-verified. claude-in-chrome had no connected browser, so Mercari US was unswept. Gem's search renders blank without sign-in. Grailed search via same-origin offscreen iframes, 9s each, run in parallel. Mercari JP search via the same iframe approach. Poshmark search tiles: the title is the a.tile__covershot href slug. Gmail MCP send_message was available and HOT alerts went by email. 2026-11-24: eBay back (same-origin fetch worked for search and items; specifics were lazy-loaded and not in the fetched HTML, so photos were judged directly). claude-in-chrome connected and Mercari US swept via navigate + JSON-LD. Depop JSON-LD price is item + shipping + buyer fee, so card prices move when shipping changes. Yahoo! JP unsold store listings relist under the same id with a new end time. 2026-12-01: eBay homepage 403 but same-origin fetch worked. In-app browser: Etsy 403 on every fetch. A second pass the same day via claude-in-chrome (reconnected) swept Mercari US (navigate per query, client-rendered; item JSON-LD via fetch works, 410 = sold) and Etsy (same-origin fetch from real Chrome returned 200). Mercari JP iframes only render items when placed on-screen (opacity 0.01, z-index -1), not offscreen. No Gmail MCP; push notification not sent (Remote Control off), so HOT alerts were in the run report only. Gem skipped."
+  "notes": "eBay/Etsy/Grailed/Depop/Mercari 403 plain WebFetch — use browser pane; Mercari and Facebook need real Chrome. Depop prices include buyer fees. Grailed is a markup market: find the piece there, buy it on eBay/Mercari. Gem (gem.app) aggregates everything incl. indie shops. Facebook Marketplace not yet swept for this hunt. 2026-10-04: eBay search pages sometimes return 'Error Page' on navigate; in-page fetch('/sch/...') and fetch('/itm/...') from an ebay.com tab work and parse fine. Etsy/Depop/Poshmark also work via same-origin fetch after loading the homepage. 2026-10-05 Makita probe: US eBay 'makita' clothing is mostly POD spam ('Made in USA/AUS S-2XL') + 2000s Team Makita Suzuki MX. Japanese supply lives on jp.mercari.com and auctions.yahoo.co.jp (both render in the in-app browser; search 'makita 企業', 'マキタ 古着', 'マキタ Tシャツ'). Japanese tags run a size small — judge only by 身幅 (body width) in cm: 56-61cm = 22-24in. Buying needs a proxy (Buyee/ZenMarket), roughly +$25-40 landed. 2026-10-08: Mercari US works via the claude-in-chrome extension (navigate + JSON-LD on item pages; strip query strings or the output guard blocks). Gem throws a Human Verification CAPTCHA after ~3 searches. Depop sellers sometimes tag tool tees 'Supreme' for exposure, so Gem/Google catch what brand searches miss. Mercari JP fuzzy-matches クボタ to バックボタン; use 'kubota クボタ' in メンズ. 2026-10-09: the in-app browser tab can hang on a long awaited fetch; fire fetches into window vars and read them back in a second call. eBay item specifics parse best from body text after 'Item specifics'; the description iframe is cross-origin. 2026-10-23: claude-in-chrome did not respond (tabs_context timeout), so Mercari US was not swept or rechecked. Depop webapi fetch is CORS-blocked from depop.com; same-origin fetch of /search/?q= HTML returns 24 product links per query, and product pages carry JSON-LD offers with InStock/SoldOut. eBay item pages always contain a hidden \"We looked everywhere\" template, so test liveness by the Buy It Now/price text, not that string. 2026-10-27: claude-in-chrome not connected again, Mercari US unswept. Depop liveness: the regex for sold is unreliable; test schema.org/InStock vs SoldOut in the product HTML. Grailed renders via hidden same-origin iframes per query. Gem skipped this run. 2026-11-06: claude-in-chrome not connected, Mercari US unswept. Etsy can 403 on the homepage; navigating straight to /search/vintage worked and same-origin fetch ran from there. Yahoo! Auctions search results live in __NEXT_DATA__ (walk it for auctionId/title/price), not in anchors. eBay liveness: check .x-bin-action or the status message 'This listing sold'; a plain 'Buy It Now' string match misses sold items. Depop size sits in the embedded sizes array or main innerText, not JSON-LD. 2026-11-13: claude-in-chrome not connected, Mercari US unswept. No Gmail MCP in the scheduled session, so HOT alerts went out as a push notification. Depop JSON-LD script carries extra attributes; select script[type=\"application/ld+json\"] via DOMParser rather than a regex. 2026-11-17: claude-in-chrome not connected, Mercari US unswept. Poshmark removed listings return 404 on /listing/x-<id>; use that as the gone test. Etsy homepage path 403/404 but same-origin fetch of /search/vintage still returns cards ([data-listing-id] with h3 titles). 2026-11-20: eBay returned 403 'Error Page' for every search and item request: in-browser navigation, same-origin fetch and curl all failed, so it looks IP-level. eBay was not swept and its cards were not re-verified. claude-in-chrome had no connected browser, so Mercari US was unswept. Gem's search renders blank without sign-in. Grailed search via same-origin offscreen iframes, 9s each, run in parallel. Mercari JP search via the same iframe approach. Poshmark search tiles: the title is the a.tile__covershot href slug. Gmail MCP send_message was available and HOT alerts went by email. 2026-11-24: eBay back (same-origin fetch worked for search and items; specifics were lazy-loaded and not in the fetched HTML, so photos were judged directly). claude-in-chrome connected and Mercari US swept via navigate + JSON-LD. Depop JSON-LD price is item + shipping + buyer fee, so card prices move when shipping changes. Yahoo! JP unsold store listings relist under the same id with a new end time. 2026-12-01: eBay homepage 403 but same-origin fetch worked. In-app browser: Etsy 403 on every fetch. A second pass the same day via claude-in-chrome (reconnected) swept Mercari US (navigate per query, client-rendered; item JSON-LD via fetch works, 410 = sold) and Etsy (same-origin fetch from real Chrome returned 200). Mercari JP iframes only render items when placed on-screen (opacity 0.01, z-index -1), not offscreen. No Gmail MCP; push notification not sent (Remote Control off), so HOT alerts were in the run report only. Gem skipped. 2026-12-04: in-app browser eBay 403 even for same-origin fetch; claude-in-chrome connected and eBay search/item fetch worked there. Chrome JS tool output truncates near 1000 chars: write results into document.body and read with get_page_text. Mercari US showed a scheduled-maintenance page, so it was unswept and its 5 cards were not re-verified. Depop P0..P8 in an image URL are size variants of one photo, not separate photos. Grailed and Gem skipped. No Gmail MCP in the scheduled session, so the HOT went in the report only."
  },
  "seen": [
   {
@@ -6901,6 +6901,150 @@
    "date": "2026-12-01",
    "verdict": "PASS-SCOPE",
    "why": "Team Makita Suzuki motocross tee"
+  },
+  {
+   "id": "ebay:377698155860",
+   "date": "2026-12-04",
+   "verdict": "PASS",
+   "why": "Klein Tools skeleton-lineman AI-art print on modern blank, bootleg"
+  },
+  {
+   "id": "ebay:137982834769",
+   "date": "2026-12-04",
+   "verdict": "PASS",
+   "why": "Milwaukee USA city souvenir tee, not the tool brand"
+  },
+  {
+   "id": "ebay:157698636025",
+   "date": "2026-12-04",
+   "verdict": "PASS",
+   "why": "DeWalt Cyrk snapback hat, not apparel target"
+  },
+  {
+   "id": "ebay:198843621281",
+   "date": "2026-12-04",
+   "verdict": "PASS",
+   "why": "Milwaukee Workskin modern poly base layer"
+  },
+  {
+   "id": "depop:chungusmaxjmus-vintage-red-milwaukee-tools-t-shirt-8689",
+   "date": "2026-12-04",
+   "verdict": "PASS",
+   "why": "Milwaukee 100 Years 1924 back print (2024) on Bayside"
+  },
+  {
+   "id": "depop:theresellingpsmp-vintage-single-stitch-craftsman-tools-14f6",
+   "date": "2026-12-04",
+   "verdict": "HOT",
+   "why": "90s Keep Your Hands Off My Craftsman Tools, single stitch per seller, XL, $18.44; one photo, no tag shot"
+  },
+  {
+   "id": "depop:angelduquepbrra-vintage-dewalt-tools-t-shirt-mens-e945",
+   "date": "2026-12-04",
+   "verdict": "PASS",
+   "why": "yellow HPIT/Guaranteed Tough on Delta Pro Weight, late-90s/00s undated, 21.5in, duplicates carded copies"
+  },
+  {
+   "id": "depop:thomashi12-vintage-dewalt-t-shirt-workwear-construction-21b0",
+   "date": "2026-12-04",
+   "verdict": "PASS",
+   "why": "plain DeWalt wordmark tee, undated"
+  },
+  {
+   "id": "depop:sabrina22003-dewalt-navy-blue-t-shirt-with-e5fc",
+   "date": "2026-12-04",
+   "verdict": "PASS-TASTE",
+   "why": "DeWalt 1924 flag graphic, modern"
+  },
+  {
+   "id": "depop:ashleysanxord91-gray-husqvarna-t-shirt-with-white-511f",
+   "date": "2026-12-04",
+   "verdict": "PASS",
+   "why": "Husqvarna motorcycle logo tee, size M"
+  },
+  {
+   "id": "depop:thrift7ohue-rare-true-vintage-60s70s-husqvarna-2e49",
+   "date": "2026-12-04",
+   "verdict": "PASS-SCOPE",
+   "why": "Husqvarna motorcycle tee, size M"
+  },
+  {
+   "id": "depop:boog2boutique-husqvarna-pathfinder-mens-l-discontinued-b1ef",
+   "date": "2026-12-04",
+   "verdict": "PASS-SCOPE",
+   "why": "Husqvarna Motorcycles flannel"
+  },
+  {
+   "id": "depop:greatgreatfiids-husqvarna-chainsaw-husky-dog-logo-98d2",
+   "date": "2026-12-04",
+   "verdict": "PASS",
+   "why": "new printed trucker hat"
+  },
+  {
+   "id": "depop:lapsedd6ze-vintage-stihl-button-up-shirt-2959",
+   "date": "2026-12-04",
+   "verdict": "PASS",
+   "why": "Stihl button-up work shirt"
+  },
+  {
+   "id": "poshmark:VTG-Milwaukee-Tools-Shirt-Men-2XL-Red-6b0fa693c1c79ecd3a90c12c",
+   "date": "2026-12-04",
+   "verdict": "PASS",
+   "why": "modern Milwaukee retail tee in bag, 2XL"
+  },
+  {
+   "id": "poshmark:Milwaukee-Tool-Mens-Red-Gray-BaseballStyle-Tee-6a31986c2c9e44d97d4ee378",
+   "date": "2026-12-04",
+   "verdict": "PASS",
+   "why": "modern Milwaukee Tool raglan"
+  },
+  {
+   "id": "poshmark:Vintage-70s-Husqvarna-Motorcycle-Shirt-Mens-Large-Paper-Thin-1975-Tee-Dirt-Bike-6ad25f4b6bb7d6774bd1",
+   "date": "2026-12-04",
+   "verdict": "PASS-SCOPE",
+   "why": "Husqvarna motorcycle tee"
+  },
+  {
+   "id": "poshmark:Fruit-of-the-Loom-Makita-TShirt-Mens-XL-White-Soccer-MLS-FMF-Graphic-Tee-6afc438671a0039ef0114190",
+   "date": "2026-12-04",
+   "verdict": "PASS",
+   "why": "Makita MLS soccer sponsor tee, modern"
+  },
+  {
+   "id": "poshmark:Vintage-1994-Bosch-March-of-Dimes-WalkAmerica-TShirt-Gray-XL-Single-Stitch-Mens-6b0f3879d7337353",
+   "date": "2026-12-04",
+   "verdict": "PASS",
+   "why": "1994 March of Dimes charity walk tee with Bosch as sponsor, not a tool promo"
+  },
+  {
+   "id": "etsy:4630858667",
+   "date": "2026-12-04",
+   "verdict": "PASS",
+   "why": "thrashed plain Milwaukee lightning logo tee, no tag evidence, holes, $45"
+  },
+  {
+   "id": "etsy:4533929158",
+   "date": "2026-12-04",
+   "verdict": "PASS",
+   "why": "Toshinobu Kubota musician tee, not the tractor brand"
+  },
+  {
+   "id": "yahoojp:x1203488516",
+   "date": "2026-12-04",
+   "verdict": "WATCH",
+   "why": "90s Stihl Timbersports tee, FOTL single stitch, Made in Canada, 58.5cm, heavy fade, ¥19,999 (~$130)"
+  },
+  {
+   "id": "yahoojp:n1107839400",
+   "date": "2026-12-04",
+   "verdict": "PASS",
+   "why": "another Stihl vintage tee at ¥15,400, over band, undated"
+  },
+  {
+   "id": "yahoojp:n1254743263",
+   "date": "2026-12-04",
+   "verdict": "PASS",
+   "why": "eBay-proxy plain DeWalt wordmark tee, undated"
   }
  ]
 }
